@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
-import Header from "@/components/header";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -37,6 +36,7 @@ export default function RootLayout({
         geistMono.variable,
         "font-sans",
         inter.variable,
+        "scrollbar-none",
       )}
       suppressHydrationWarning
     >
@@ -46,7 +46,6 @@ export default function RootLayout({
           defaultTheme="light"
           disableTransitionOnChange
         >
-          <Header />
           {children}
         </ThemeProvider>
       </body>

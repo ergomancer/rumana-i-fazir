@@ -6,7 +6,7 @@ export default function Expertise() {
   return (
     <section
       id="expertise"
-      className="h-[90vh] px-60 pt-10 flex flex-row gap-10 justify-between"
+      className="h-screen px-60 pt-30 flex flex-row gap-10 justify-between"
     >
       <div className="max-w-120 flex flex-col gap-8">
         <h4 className="text-gray-600 text-xs">EXPERTISE / 02</h4>

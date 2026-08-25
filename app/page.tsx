@@ -1,19 +1,28 @@
+"use client";
+
+import { useActiveSection } from "@/lib/hooks";
+import Logo from "@/components/header/logo";
+import Nav from "@/components/header/nav";
+import { ModeToggle } from "@/components/header/mode-toggle";
+import { sections } from "@/lib/data";
 import Hero from "@/components/hero";
-import About from "@/components/about";
-import Works from "@/components/works";
-import Contact from "@/components/contact";
-import Expertise from "@/components/expertise";
-import Services from "@/components/services";
 
 export default function Home() {
+  const { active, ref } = useActiveSection();
   return (
-    <main>
-      <Hero />
-      <About />
-      <Expertise />
-      <Works />
-      <Services />
-      <Contact />
-    </main>
+    <div>
+      <header className="flex flex-row items-center gap-5 justify-between px-10 sticky top-0 backdrop-blur-lg h-[10vh]">
+        <Logo />
+        <Nav active={active} />
+        <ModeToggle />
+      </header>
+      <main ref={ref}>
+        <Hero />
+        {sections.map((section, idx) => {
+          const Section = section.Component;
+          return <Section key={idx} />;
+        })}
+      </main>
+    </div>
   );
 }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "./ui/button";
 
 export default function Hero() {
@@ -13,22 +14,28 @@ export default function Hero() {
           compelling but built to communicate, connect, and endure.
         </p>
         <div className="flex gap-5">
-          <Button
-            id="goto-works"
-            className="rounded-l-full rounded-r-full p-5 bg-blue-600 text-white"
-          >
-            VIEW PROJECTS
-          </Button>
-          <Button
-            id="goto-contact"
-            className="rounded-l-full rounded-r-full p-5 border-gray-600 border"
-            variant="ghost"
-          >
-            LET'S WORK TOGETHER
-          </Button>
-          <Button id="resume" className="p-5 text-gray-600" variant="ghost">
-            RESUME
-          </Button>
+          <Link href={`#works`} replace>
+            <Button
+              id="goto-works"
+              className="rounded-l-full rounded-r-full p-5 bg-blue-600 text-white"
+            >
+              VIEW PROJECTS
+            </Button>
+          </Link>
+          <Link href="#contact" replace>
+            <Button
+              id="goto-contact"
+              className="rounded-l-full rounded-r-full p-5 border-gray-600 border"
+              variant="ghost"
+            >
+              LET'S WORK TOGETHER
+            </Button>
+          </Link>
+          <Link href="./rumana.png" download="rumana.png">
+            <Button id="resume" className="p-5 text-gray-600" variant="ghost">
+              RESUME
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

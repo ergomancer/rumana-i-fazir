@@ -1,11 +1,12 @@
 import Journey from "./about/journey";
 import { Button } from "./ui/button";
+import Link from "next/link";
 
 export default function About() {
   return (
     <section
       id="about"
-      className="h-[90vh] flex flex-row gap-10 px-60 pt-10 justify-between"
+      className="h-screen flex flex-row gap-10 px-60 pt-30 justify-between"
     >
       <div className="max-w-120 flex flex-col gap-8">
         <h4 className="text-gray-600 text-xs">ABOUT / 01</h4>
@@ -23,9 +24,15 @@ export default function About() {
           away the unnecessary to reveal what truly matters, creating identities
           that are both timeless and distinct.
         </p>
-        <Button id="dl-resume" variant="ghost" className="text-blue-600 p-5">
-          DOWNLOAD RESUME
-        </Button>
+        <Link href="./rumana.png" download="rumana.png">
+          <Button
+            id="dl-resume"
+            className="p-5 text-blue-600 text-xs"
+            variant="ghost"
+          >
+            DOWNLOAD RESUME
+          </Button>
+        </Link>
       </div>
       <Journey />
     </section>

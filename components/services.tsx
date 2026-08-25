@@ -4,7 +4,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="h-[90vh] flex flex-row gap-10 px-60 pt-10 justify-between"
+      className="h-screen flex flex-row gap-10 px-60 pt-30 justify-between"
     >
       <div className="max-w-120 flex flex-col gap-8">
         <h4 className="text-gray-600 text-xs">SERVICES / 04</h4>
