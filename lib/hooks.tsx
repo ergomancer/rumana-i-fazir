@@ -4,7 +4,7 @@ import { sections } from "./data";
 const config = { root: null, rootMargin: "-10% 0% -30% 0%", threshold: 0.5 };
 
 export function useActiveSection() {
-  const [active, setActive] = useState(sections[0].name);
+  const [active, setActive] = useState("hero");
 
   const ref = useRef<HTMLDivElement | null>(null);
 

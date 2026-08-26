@@ -1,5 +1,7 @@
-import Skills from "./expertise/skills";
+import Skill from "./expertise/skill";
 import { Badge } from "./ui/badge";
+import { ItemGroup } from "./ui/item";
+import { skillset } from "@/lib/data";
 
 export default function Expertise() {
   const tools = ["Adobe Photoshop"];
@@ -17,7 +19,11 @@ export default function Expertise() {
         </p>
       </div>
       <div className="max-w-200 flex flex-col gap-8">
-        <Skills />
+        <ItemGroup className="flex flex-row gap-5">
+          {skillset.map((entry, idx) => {
+            return <Skill skill={entry} key={idx} />;
+          })}
+        </ItemGroup>
         <div>
           <span className="text-xs text-gray-600">TOOLS I USE</span>
           <div>

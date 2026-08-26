@@ -2,7 +2,7 @@ import Journey from "./about/journey";
 import { Button } from "./ui/button";
 import Link from "next/link";
 
-export default function About() {
+export default function About({ active }: { active: string }) {
   return (
     <section
       id="about"
@@ -34,7 +34,7 @@ export default function About() {
           </Button>
         </Link>
       </div>
-      <Journey />
+      <Journey active={active} />
     </section>
   );
 }

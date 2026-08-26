@@ -1,3 +1,5 @@
+"use client";
+
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Item,
@@ -9,7 +11,7 @@ import {
 } from "../ui/item";
 import { Archive01Icon, CursorEdit02Icon } from "@hugeicons/core-free-icons";
 
-export default function Journey() {
+export default function Journey({ active }: { active: string }) {
   const milestones = [
     [
       "2020 - 2023",
@@ -47,7 +49,14 @@ export default function Journey() {
       <ItemGroup className="flex flex-col-reverse gap-5 max-w-200">
         {milestones.map((entry, idx) => {
           return (
-            <Item variant="muted" key={idx}>
+            <Item
+              variant="muted"
+              key={idx}
+              className={`hover:border hover:border-blue-600 motion-safe:transition duration-400 ease-out ${active == "about" ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-20"}`}
+              style={{
+                transitionDelay: `${(milestones.length - idx - 1) * 200}ms`,
+              }}
+            >
               <ItemMedia>
                 <HugeiconsIcon
                   icon={entry[3] ? CursorEdit02Icon : Archive01Icon}

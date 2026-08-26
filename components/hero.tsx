@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Button } from "./ui/button";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Download01Icon } from "@hugeicons/core-free-icons";
 
 export default function Hero() {
   return (
@@ -19,7 +21,7 @@ export default function Hero() {
               id="goto-works"
               className="rounded-l-full rounded-r-full p-5 bg-blue-600 text-white"
             >
-              VIEW PROJECTS
+              VIEW WORKS
             </Button>
           </Link>
           <Link href="#contact" replace>
@@ -34,6 +36,7 @@ export default function Hero() {
           <Link href="./rumana.png" download="rumana.png">
             <Button id="resume" className="p-5 text-gray-600" variant="ghost">
               RESUME
+              <HugeiconsIcon icon={Download01Icon} />
             </Button>
           </Link>
         </div>

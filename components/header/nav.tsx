@@ -11,7 +11,7 @@ export default function Nav({ active }: { active: string }) {
             replace
             href={`#${name}`}
             key={idx}
-            className={`${active == name ? "text-blue-600 border-blue-600 border-b-2" : ""}`}
+            className={`p-1 border-blue-600 motion-safe:transition-[border, color] duration-100 ease-in will-change-[border, color] ${active == name ? "text-blue-600 border-b-3" : ""} hover:text-blue-600 hover:border-b-3`}
           >
             {name[0].toUpperCase().concat(name.slice(1))}
           </Link>

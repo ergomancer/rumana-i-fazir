@@ -11,7 +11,7 @@ export default function Home() {
   const { active, ref } = useActiveSection();
   return (
     <div>
-      <header className="flex flex-row items-center gap-5 justify-between px-10 sticky top-0 backdrop-blur-lg h-[10vh]">
+      <header className="flex flex-row items-center gap-5 justify-between px-10 sticky top-0 backdrop-blur-lg z-2 h-[10vh]">
         <Logo />
         <Nav active={active} />
         <ModeToggle />
@@ -20,7 +20,7 @@ export default function Home() {
         <Hero />
         {sections.map((section, idx) => {
           const Section = section.Component;
-          return <Section key={idx} />;
+          return <Section key={idx} active={active} />;
         })}
       </main>
     </div>
